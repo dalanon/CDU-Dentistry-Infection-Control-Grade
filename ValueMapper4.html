@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Infection Control Grade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+      background-color: #6b7280; /* Darker Tailwind gray-500 */
+      background-blend-mode: overlay;
+      position: relative;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 50%, rgba(0,0,0,0.4));
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative z-10">
+
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-xl">
+    <!-- Header with Logos and School Name -->
+    <div class="flex flex-col items-center mb-4 leading-tight">
+      <div class="flex items-center justify-center space-x-4">
+        <img src="https://static.wixstatic.com/media/e94a29_360f6d6169354bf083a1e66b11cf0b0e~mv2.png/v1/fill/w_98,h_98,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CDU%20Logo%20(Enhanced)%2072px%20transparent.png" alt="CDU Logo" class="h-12 w-12 object-contain" />
+        <img src="https://static.wixstatic.com/media/e94a29_bbfbd56e3e12490aaa9fa3bb80b64657~mv2.png/v1/fill/w_199,h_197,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CDU-CD.png" alt="CDU-CD Logo" class="h-12 w-12 object-contain" />
+      </div>
+      <h1 class="text-center font-bold text-xl mt-2 leading-tight text-blue-700">CEBU DOCTORS' UNIVERSITY</h1>
+      <h2 class="text-center font-bold text-md leading-tight text-blue-700">College of Dentistry</h2>
+      <p class="text-center italic text-xs text-gray-600">PRIMUM HOMO ESTO</p>
+      <p class="text-center italic text-xs text-gray-600">"Let Him First Be A Man"</p>
+    </div>
+
+    <hr class="my-4 border-gray-400" />
+
+    <!-- Title -->
+    <h1 class="text-lg font-bold mb-1 text-center text-black">Infection Control Grade</h1>
+    <p class="text-center text-[10px] text-gray-500 mb-4">
+      Developed by <a href="https://junhel.weebly.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Dr. Junhel Dalanon</a>.
+    </p>
+
+    <!-- Input -->
+    <input type="text" id="inputValue" placeholder="Enter your student number" class="border border-gray-300 p-2 w-full rounded mb-4 text-sm" />
+
+    <!-- Button -->
+    <button onclick="mapValue()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full text-sm">Get Grade</button>
+
+    <!-- Results -->
+    <div id="result" class="mt-4 text-sm text-gray-800"></div>
+  </div>
+
+  <script>
+    const valueMappings = {
+      "12345": {
+        midterm: { classStanding: 88, majorExam: 85, total: 86.5 },
+        finals: { classStanding: 90, majorExam: 87, total: 88.5 },
+        overall: 87.5,
+      },
+      "67890": {
+        midterm: { classStanding: 75, majorExam: 80, total: 77.5 },
+        finals: { classStanding: 82, majorExam: 78, total: 80 },
+        overall: 78.8,
+      },
+    };
+
+    function mapValue() {
+      const input = document.getElementById("inputValue").value.trim();
+      const grades = valueMappings[input];
+      const resultDiv = document.getElementById("result");
+
+      if (grades) {
+        resultDiv.innerHTML = `
+          <div>
+            <strong class="text-blue-700">Midterm Grades</strong><br>
+            Class Standing: ${grades.midterm.classStanding}<br>
+            Major Exam: ${grades.midterm.majorExam}<br>
+            Total: ${grades.midterm.total}
+          </div>
+          <div class="mt-3">
+            <strong class="text-blue-700">Final Grades</strong><br>
+            Class Standing: ${grades.finals.classStanding}<br>
+            Major Exam: ${grades.finals.majorExam}<br>
+            Total: ${grades.finals.total}
+          </div>
+          <hr class="my-4 border-gray-400" />
+          <div>
+            <strong class="text-blue-700">Overall Grade</strong>: ${grades.overall}
+          </div>
+        `;
+      } else {
+        resultDiv.textContent = "Grade not found.";
+      }
+    }
+  </script>
+</body>
+</html>
